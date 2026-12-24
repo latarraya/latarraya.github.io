@@ -46,9 +46,15 @@ h1{font:400 clamp(3.4rem,14.5vw,14rem)/.95 var(--titulo);letter-spacing:-.01em;m
 .intro .def{max-width:19em}
 
 /* Áreas */
-.area{padding:clamp(2.5rem,5vw,4.5rem) clamp(1.25rem,4vw,4rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.75rem clamp(2rem,5vw,5rem);border-top:1px solid var(--linea)}
+.area{border-top:1px solid var(--linea)}
+.area summary{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;cursor:pointer;list-style:none;padding:clamp(1.3rem,2.6vw,2.1rem) clamp(1.25rem,4vw,4rem)}
+.area summary::-webkit-details-marker{display:none}
+.area summary:hover{background:var(--liquen)}
+.area summary:focus-visible{outline-color:var(--hondo);outline-offset:-4px}
+.area summary svg{flex:none;width:2rem;height:2rem;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.area[open] summary svg{transform:rotate(180deg)}
+.cuerpo{padding:.75rem clamp(1.25rem,4vw,4rem) clamp(2.5rem,5vw,4.5rem);margin-left:calc((100% - 8vw)/3)}
 h2{font:400 clamp(1.9rem,3.1vw,2.8rem)/1.08 var(--titulo)}
-.area header{align-self:start;position:sticky;top:2rem}
 .obra{border-bottom:1px solid var(--linea)}
 .obra:first-child a,.obra:first-child .fila{padding-top:.2rem}
 .obra:last-child{border-bottom:0}
@@ -81,8 +87,8 @@ footer a:hover{text-decoration-color:var(--plomo);text-decoration-thickness:3px}
 footer small{display:block;margin-top:4rem;font-size:1rem}
 
 @media(max-width:760px){
-  .intro,.area{grid-template-columns:minmax(0,1fr)}
-  .area header{position:static}
+  .intro{grid-template-columns:minmax(0,1fr)}
+  .cuerpo{margin-left:0}
   .obra a,.fila{grid-template-columns:minmax(0,1fr)}
   h1{font-size:16vw}
   .obra .medio{grid-column:1;grid-row:auto}
@@ -90,7 +96,7 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
   .obra .medio span+span::before{content:", "}
   .videos{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.area summary svg{transition:none}}
 </style>
 </head>
 <body>
@@ -118,8 +124,9 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
     <p class="grande">Soy escritor, periodista, investigador y productor audiovisual de Bogotá. Divulgo conocimiento sobre temas ambientales y sociales de Colombia. Soy cofundador de Círculo Espeletia, hoy Liquen Visual, casa audiovisual dedicada al documental ambiental y social.</p>
   </section>
 
-  <section class="area" id="periodismo">
-    <header><h2>Periodismo</h2></header>
+  <details class="area" id="periodismo">
+    <summary><h2>Periodismo</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5l8 8 8-8"/></svg></summary>
+    <div class="cuerpo">
     <ul>
       <!-- Para agregar un trabajo, copia un bloque <li class="obra"> completo -->
       <li class="obra"><a href="https://es.mongabay.com/2026/06/acroporas-primera-linea-corales-desapareciendo-caribe-colombiano/">
@@ -146,10 +153,12 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
         <h3>Los campesinos que impulsan el cambio energético en Colombia</h3>
         <p class="medio"><span>Climate Tracker</span><span>2022</span></p></a></li>
     </ul>
-  </section>
+    </div>
+  </details>
 
-  <section class="area" id="audiovisual">
-    <header><h2>Audiovisual</h2></header>
+  <details class="area" id="audiovisual">
+    <summary><h2>Audiovisual</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5l8 8 8-8"/></svg></summary>
+    <div class="cuerpo">
     <div>
       <div class="videos">
         <!-- Para agregar un video, copia un bloque <div class="video"> y cambia el número de Vimeo -->
@@ -190,10 +199,12 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
           <p class="nota">Especial multimedia. Textos e investigación de campo.</p></a></li>
       </ul>
     </div>
-  </section>
+    </div>
+  </details>
 
-  <section class="area" id="escritura">
-    <header><h2>Escritura</h2></header>
+  <details class="area" id="escritura">
+    <summary><h2>Escritura</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5l8 8 8-8"/></svg></summary>
+    <div class="cuerpo">
     <ul>
       <li class="obra"><a href="https://flordeave.com.ar/daniel-guerra-roncacio/">
         <h3>Un güero se cuela por el techo metálico</h3>
@@ -214,19 +225,23 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
         <p class="medio"><span>Fanzine Paradoja</span><span>2017</span></p>
         <p class="nota">Colaboración para el número 7, «Tiempo», página 55.</p></a></li>
     </ul>
-  </section>
+    </div>
+  </details>
 
   <!-- Arte: borra la palabra "hidden" aquí y en el menú cuando tengas obras -->
-  <section class="area" id="arte" hidden>
-    <header><h2>Arte</h2></header>
+  <details class="area" id="arte" hidden>
+    <summary><h2>Arte</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5l8 8 8-8"/></svg></summary>
+    <div class="cuerpo">
     <div class="videos">
       <!-- Reemplaza por: <img src="imagenes/obra.jpg" alt="Descripción de la obra" style="width:100%"> -->
       <div class="pendiente"><p>Obra por agregar</p></div>
       <div class="pendiente"><p>Obra por agregar</p></div>
     </div>
-  </section>
-  <section class="area" id="trayectoria">
-    <header><h2>Trayectoria</h2></header>
+    </div>
+  </details>
+  <details class="area" id="trayectoria">
+    <summary><h2>Trayectoria</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5l8 8 8-8"/></svg></summary>
+    <div class="cuerpo">
     <ul>
       <li class="obra"><div class="fila">
         <h3>Productor creativo y cofundador</h3>
@@ -249,10 +264,12 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
         <p class="medio"><span>UT Historias de Paz, Fundación Con Lupa</span><span>2020</span></p>
         <p class="nota">Redacción del proyecto de epicortos para ACDI/VOCA y la Comisión de la Verdad. Viajes, investigación y realización en campo.</p></div></li>
     </ul>
-  </section>
+    </div>
+  </details>
 
-  <section class="area" id="reconocimientos">
-    <header><h2>Reconocimientos</h2></header>
+  <details class="area" id="reconocimientos">
+    <summary><h2>Reconocimientos</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5l8 8 8-8"/></svg></summary>
+    <div class="cuerpo">
     <ul>
       <li class="obra"><div class="fila">
         <h3>Mención, V Premio de Periodismo Científico del Mercosur</h3>
@@ -264,10 +281,12 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
         <h3>Premio de Periodismo Cultural</h3>
         <p class="medio"><span>Idartes</span><span>2018</span></p></div></li>
     </ul>
-  </section>
+    </div>
+  </details>
 
-  <section class="area" id="formacion">
-    <header><h2>Formación e idiomas</h2></header>
+  <details class="area" id="formacion">
+    <summary><h2>Formación e idiomas</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5l8 8 8-8"/></svg></summary>
+    <div class="cuerpo">
     <ul>
       <li class="obra"><div class="fila">
         <h3>Voluntariado en la Reserva Natural Palmarí</h3>
@@ -286,7 +305,8 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
         <h3>Español nativo, inglés conversacional y portugués básico</h3>
         <p class="medio"><span>Idiomas</span></p></div></li>
     </ul>
-  </section>
+    </div>
+  </details>
 </main>
 
 <footer id="contacto">
@@ -352,6 +372,18 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
   c.addEventListener('pointerleave',function(){mx=my=-9999;pedir();});
   c.addEventListener('click',function(e){var b=c.getBoundingClientRect();cx=e.clientX-b.left;cy=e.clientY-b.top;ultimo=1;t0=0;pedir();});
   addEventListener('resize',medir);medir();
+})();
+
+// El menú abre la sección elegida.
+(function(){
+  function abrir(){
+    var e=location.hash.length>1&&document.getElementById(location.hash.slice(1));
+    if(e&&e.tagName==='DETAILS'){e.open=true;e.scrollIntoView();}
+  }
+  document.querySelectorAll('nav a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(){if(a.hash===location.hash)abrir();});
+  });
+  addEventListener('hashchange',abrir);abrir();
 })();
 </script>
 </body>
