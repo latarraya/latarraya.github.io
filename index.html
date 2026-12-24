@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atarraya | Daniel Guerra Roncancio</title>
+<meta name="description" content="Portafolio de Daniel Guerra Roncancio: periodismo, audiovisual, escritura y arte desde Bogotá, Colombia.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo/wdth.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/faustina/index.css">
+<style>
+:root{
+  --rio:#0e4d4b;      /* agua */
+  --hondo:#08312f;    /* agua profunda, texto */
+  --niebla:#e3ece4;   /* fondo */
+  --hilo:#dfeccb;     /* hilo de la red */
+  --plomo:#f3c12f;    /* pesos de la red */
+  --linea:#a9bfb0;
+  --titulo:"Archivo Variable",Archivo,"Helvetica Neue",Arial,sans-serif;
+  --texto:"Faustina Variable",Faustina,Georgia,serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--niebla);color:var(--hondo);font:400 1.1875rem/1.55 var(--texto)}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--plomo);outline-offset:4px}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+
+/* Portada */
+.portada{position:relative;min-height:100vh;min-height:100svh;background:var(--rio);color:var(--hilo);
+  display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:1.5rem clamp(1.25rem,4vw,4rem) clamp(1.75rem,4vw,3.5rem)}
+#red{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
+nav{position:relative;display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;font:500 1rem/1.4 var(--titulo)}
+nav a{text-decoration:none;padding:.4rem 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--plomo)}
+.nombre{position:relative;pointer-events:none}
+h1{font:700 clamp(3.4rem,14.5vw,14rem)/.84 var(--titulo);font-stretch:118%;letter-spacing:-.045em;margin-left:-.04em}
+.nombre p{max-width:31rem;margin-top:1.5rem;font-size:clamp(1.2rem,1.7vw,1.45rem);line-height:1.4}
+
+/* Presentación */
+.intro{padding:clamp(4rem,9vw,8rem) clamp(1.25rem,4vw,4rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:2rem clamp(2rem,5vw,5rem)}
+.intro .grande{font:500 clamp(1.5rem,2.7vw,2.35rem)/1.25 var(--titulo);letter-spacing:-.015em;max-width:24em;text-wrap:pretty}
+.intro .def{max-width:19em}
+
+/* Áreas */
+.area{padding:clamp(2.5rem,5vw,4.5rem) clamp(1.25rem,4vw,4rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.75rem clamp(2rem,5vw,5rem);border-top:1px solid var(--linea)}
+h2{font:650 clamp(1.9rem,3.2vw,2.9rem)/1.02 var(--titulo);font-stretch:112%;letter-spacing:-.03em}
+.area header{align-self:start;position:sticky;top:2rem}
+.obra{border-bottom:1px solid var(--linea)}
+.obra:first-child a,.obra:first-child .fila{padding-top:.2rem}
+.obra:last-child{border-bottom:0}
+.obra a,.fila{display:grid;grid-template-columns:minmax(0,1fr) 10.5rem;gap:.35rem 2rem;padding:1.35rem 0;text-decoration:none}
+.obra h3{font:560 clamp(1.2rem,1.75vw,1.5rem)/1.22 var(--titulo);letter-spacing:-.012em;text-wrap:pretty}
+.obra a:hover h3{text-decoration:underline;text-decoration-color:var(--plomo);text-decoration-thickness:4px;text-underline-offset:.16em}
+.obra .medio{grid-column:2;grid-row:1/span 2;font-size:1.05rem;line-height:1.35}
+.obra .medio span{display:block}
+.obra a{grid-template-rows:auto 1fr}
+.obra .nota{grid-column:1;max-width:36em}
+
+/* Espacios por completar: borrar cuando ya no se usen */
+.pendiente{display:grid;place-items:center;text-align:center;aspect-ratio:16/9;padding:1.5rem;border:2px dashed var(--rio);
+  background:repeating-linear-gradient(45deg,transparent 0 17px,#0e4d4b1f 17px 18px),repeating-linear-gradient(-45deg,transparent 0 17px,#0e4d4b1f 17px 18px)}
+.pendiente p{background:var(--niebla);padding:.4rem .9rem}
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:2.25rem 1.25rem;margin-bottom:1.75rem}
+.video p{font-size:1.05rem;line-height:1.4}
+.video iframe{background:var(--rio);display:block;width:100%;aspect-ratio:16/9;border:0}
+.video h3{font:560 1.2rem/1.25 var(--titulo);margin:.7rem 0 .2rem}
+.video a{text-decoration:none}
+.video a:hover{text-decoration:underline;text-decoration-color:var(--plomo);text-decoration-thickness:4px}
+
+/* Contacto */
+footer{background:var(--rio);color:var(--hilo);padding:clamp(4rem,8vw,7rem) clamp(1.25rem,4vw,4rem) 2.5rem}
+footer h2{max-width:15em;margin-bottom:2rem;font-size:clamp(2rem,4.6vw,4rem)}
+footer li{margin:.45rem 0;font-size:1.3rem}
+footer a:hover{text-decoration-color:var(--plomo);text-decoration-thickness:3px}
+footer small{display:block;margin-top:4rem;font-size:1rem}
+
+@media(max-width:760px){
+  .intro,.area{grid-template-columns:minmax(0,1fr)}
+  .area header{position:static}
+  .obra a,.fila{grid-template-columns:minmax(0,1fr)}
+  h1{font-size:16vw}
+  .obra .medio{grid-column:1;grid-row:auto}
+  .obra .medio span{display:inline}
+  .obra .medio span+span::before{content:", "}
+  .videos{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="portada">
+  <canvas id="red" aria-hidden="true"></canvas>
+  <nav aria-label="Áreas">
+    <a href="#periodismo">Periodismo</a>
+    <a href="#audiovisual">Audiovisual</a>
+    <a href="#escritura">Escritura</a>
+    <a href="#arte" hidden>Arte</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <div class="nombre">
+    <h1>Atarraya</h1>
+    <p>Periodismo, audiovisual, escritura y arte de Daniel Guerra Roncancio.</p>
+  </div>
+</div>
+
+<main>
+  <section class="intro" aria-label="Presentación">
+    <p class="def">Una atarraya es una red de pesca redonda que se lanza a mano y se abre sobre el agua.</p>
+    <p class="grande">Soy periodista, escritor y productor creativo de Bogotá. Trabajo sobre el cuidado del ambiente, los conocimientos locales y las problemáticas sociales de Colombia. Soy cofundador de Círculo Espeletia (Liquen Visual), casa audiovisual dedicada al documental ambiental y social.</p>
+  </section>
+
+  <section class="area" id="periodismo">
+    <header><h2>Periodismo</h2></header>
+    <ul>
+      <!-- Para agregar un trabajo, copia un bloque <li class="obra"> completo -->
+      <li class="obra"><a href="https://es.mongabay.com/2026/06/acroporas-primera-linea-corales-desapareciendo-caribe-colombiano/">
+        <h3>Acroporas: la primera línea de corales que está desapareciendo en el Caribe colombiano</h3>
+        <p class="medio"><span>Mongabay Latam</span><span>2026</span></p></a></li>
+      <li class="obra"><a href="https://es.mongabay.com/2026/02/colombia-recuperacion-bosques-secundarios-caqueta/">
+        <h3>Una carrera contra el tiempo para lograr la recuperación de los bosques secundarios del Caquetá</h3>
+        <p class="medio"><span>Mongabay Latam</span><span>2026</span></p></a></li>
+      <li class="obra"><a href="https://es.mongabay.com/2026/02/colombia-secretos-swaka-centro-pensamiento-arhuaco-sierra-nevada-santa-marta/">
+        <h3>Los secretos de Swaka, un centro de pensamiento arhuaco en la Sierra Nevada de Santa Marta</h3>
+        <p class="medio"><span>Mongabay Latam</span><span>2026</span></p></a></li>
+      <li class="obra"><a href="https://es.mongabay.com/2025/08/recuperar-cultura-anfibia-cienaga-del-bajo-sinu-colombia/">
+        <h3>Una iniciativa para recuperar la cultura anfibia de la ciénaga del bajo Sinú</h3>
+        <p class="medio"><span>Mongabay Latam</span><span>2025</span></p></a></li>
+      <li class="obra"><a href="https://es.mongabay.com/2025/06/mercurio-contaminacion-mineria-oro-entrevista-jesus-olivero/">
+        <h3>El mercurio es apenas la punta del iceberg en la contaminación producida por la minería de oro</h3>
+        <p class="medio"><span>Mongabay Latam</span><span>2025</span></p>
+        <p class="nota">Entrevista a Jesús Olivero.</p></a></li>
+      <li class="obra"><a href="https://nrc.org.co/especiales/encerrados-en-su-propio-territorio/">
+        <h3>Encerrados en su propio territorio</h3>
+        <p class="medio"><span>Consejo Noruego para Refugiados</span></p>
+        <p class="nota">Especial sobre el confinamiento forzado en comunidades del Pacífico colombiano.</p></a></li>
+      <li class="obra"><a href="https://climatetrackerlatam.org/historias/los-campesinos-que-impulsan-el-cambio-energetico-en-colombia/">
+        <h3>Los campesinos que impulsan el cambio energético en Colombia</h3>
+        <p class="medio"><span>Climate Tracker</span><span>2022</span></p></a></li>
+    </ul>
+  </section>
+
+  <section class="area" id="audiovisual">
+    <header><h2>Audiovisual</h2></header>
+    <div>
+      <div class="videos">
+        <!-- Para agregar un video, copia un bloque <div class="video"> y cambia el número de Vimeo -->
+        <div class="video">
+          <iframe src="https://player.vimeo.com/video/713076601?dnt=1" title="Palaima, tierra y mar" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          <h3><a href="https://vimeo.com/713076601">Palaima, tierra y mar</a></h3>
+          <p>Adelanto del documental realizado por Juan Pablo Guevara y Círculo Espeletia.</p>
+        </div>
+        <div class="video">
+          <iframe src="https://player.vimeo.com/video/1012803129?dnt=1" title="Extinta" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          <h3><a href="https://vimeo.com/1012803129">Extinta</a></h3>
+          <p>Tráiler. Cortometraje de ficción dirigido por Yesid Soacha, 2024.</p>
+        </div>
+        <div class="video">
+          <iframe src="https://player.vimeo.com/video/672424139?dnt=1" title="Historias de paz" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          <h3><a href="https://vimeo.com/672424139">Historias de paz</a></h3>
+          <p>Tráiler. Proyecto para la Comisión de la Verdad y ACDI/VOCA.</p>
+        </div>
+        <div class="video">
+          <iframe src="https://player.vimeo.com/video/671954247?dnt=1" title="Areneros" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          <h3><a href="https://vimeo.com/671954247">Areneros</a></h3>
+          <p>Tráiler.</p>
+        </div>
+        <div class="video">
+          <iframe src="https://player.vimeo.com/video/671982629?dnt=1" title="Filosofía en presente" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          <h3><a href="https://vimeo.com/671982629">Filosofía en presente</a></h3>
+          <p>Tráiler. Divulgación de conocimiento filosófico.</p>
+        </div>
+        <div class="video">
+          <iframe src="https://player.vimeo.com/video/672423329?dnt=1" title="Reel Espeletia 2023" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          <h3><a href="https://vimeo.com/672423329">Reel Espeletia 2023</a></h3>
+          <p>Selección de trabajos de Círculo Espeletia.</p>
+        </div>
+      </div>
+      <ul>
+        <li class="obra"><a href="https://web.comisiondelaverdad.co/caminar-practica-cultural/index.html">
+          <h3>Caminar: una práctica cultural de resistencia</h3>
+          <p class="medio"><span>Comisión de la Verdad y ACDI/VOCA</span><span>2020</span></p>
+          <p class="nota">Especial multimedia. Textos e investigación de campo.</p></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="area" id="escritura">
+    <header><h2>Escritura</h2></header>
+    <ul>
+      <li class="obra"><a href="https://flordeave.com.ar/daniel-guerra-roncacio/">
+        <h3>Un güero se cuela por el techo metálico</h3>
+        <p class="medio"><span>Flor de Ave</span></p>
+        <p class="nota">Siete poemas.</p></a></li>
+      <li class="obra"><a href="http://distintamirada.com/pelicula-cine-critica/colombia-fue-nuestra/">
+        <h3>Reseña de «Colombia fue nuestra»</h3>
+        <p class="medio"><span>Distinta Mirada</span><span>2021</span></p></a></li>
+      <li class="obra"><a href="https://media.journoportfolio.com/users/262831/images/2b9ff183-5d5a-41f9-b378-51fcf7768a74.jpg">
+        <h3>Fragmento de «Pisando montañas»</h3>
+        <p class="medio"><span>Idartes</span><span>2021</span></p></a></li>
+      <li class="obra"><a href="https://idartesencasa.gov.co/sites/default/files//libros_pdf/16%20Bogota%20Cuentas%20las%20Artes%202018%20Vol%20V_Sub%20de%20las%20Artes%20DIGITAL.pdf">
+        <h3>A cientos de teatros</h3>
+        <p class="medio"><span>Idartes</span><span>2019</span></p>
+        <p class="nota">Crónica sobre la llegada de sillas nuevas a un teatro de Bogotá.</p></a></li>
+      <li class="obra"><a href="https://issuu.com/macaduque/docs/paradoja__07_tiempo">
+        <h3>Despertadores antiguos</h3>
+        <p class="medio"><span>Fanzine Paradoja</span><span>2017</span></p>
+        <p class="nota">Colaboración para el número 7, «Tiempo», página 55.</p></a></li>
+    </ul>
+  </section>
+
+  <!-- Arte: borra la palabra "hidden" aquí y en el menú cuando tengas obras -->
+  <section class="area" id="arte" hidden>
+    <header><h2>Arte</h2></header>
+    <div class="videos">
+      <!-- Reemplaza por: <img src="imagenes/obra.jpg" alt="Descripción de la obra" style="width:100%"> -->
+      <div class="pendiente"><p>Obra por agregar</p></div>
+      <div class="pendiente"><p>Obra por agregar</p></div>
+    </div>
+  </section>
+</main>
+
+<footer id="contacto">
+  <h2>¿Tienes una historia para contar? Escríbeme.</h2>
+  <ul>
+    <!-- Correo: quita estas marcas y pon el tuyo
+    <li><a href="mailto:TU-CORREO">TU-CORREO</a></li> -->
+    <li><a href="https://www.upwork.com/freelancers/~012171af28b8196727">Upwork</a></li>
+    <li><a href="https://es.mongabay.com/by/daniel-guerra/">Artículos en Mongabay</a></li>
+    <li><a href="https://vimeo.com/cespeletia">Vimeo de Liquen Visual</a></li>
+    <li><a href="https://co.linkedin.com/in/daguerraron">LinkedIn</a></li>
+  </ul>
+  <small>Daniel Guerra Roncancio, Bogotá, Colombia</small>
+</footer>
+
+<script>
+// La red: se abre al cargar y se vuelve a lanzar donde toques el agua.
+(function(){
+  var c=document.getElementById('red'),x=c.getContext('2d');
+  var quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W,H,R,cx,cy,t0=0,mx=-9999,my=-9999,ultimo=0,pide=false,ANILLOS=17,RADIOS=44;
+  function medir(){
+    var d=Math.min(devicePixelRatio||1,2),b=c.getBoundingClientRect(),primera=!W;
+    W=b.width;H=b.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+    R=W<760?W*.62:Math.min(W*.36,H*.62);
+    if(primera||!ultimo){cx=W<760?W*.62:W*.68;cy=W<760?H*.34:H*.42;}
+    pedir();
+  }
+  function pedir(){if(!pide){pide=true;requestAnimationFrame(dibujar);}}
+  function dibujar(t){
+    pide=false;
+    if(!t0)t0=t;
+    var p=quieto?1:Math.min((t-t0)/1500,1),e=1-Math.pow(1-p,4);
+    x.clearRect(0,0,W,H);
+    var n=[],i,j;
+    for(i=0;i<=ANILLOS;i++){
+      n[i]=[];
+      for(j=0;j<RADIOS;j++){
+        var a=(j+(i%2)/2)/RADIOS*Math.PI*2+(1-e)*1.1,f=i/ANILLOS;
+        var onda=1+.045*Math.sin(a*3+1)+.03*Math.sin(a*7+f*2);
+        var r=R*e*Math.pow(f,.86)*onda;
+        var X=cx+Math.cos(a)*r,Y=cy+Math.sin(a)*r*.9;
+        var dx=X-mx,dy=Y-my,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<150&&d>0){var k=(1-d/150);k=k*k*34;X-=dx/d*Math.min(k,d);Y-=dy/d*Math.min(k,d);}
+        n[i][j]=[X,Y];
+      }
+    }
+    x.strokeStyle='#dfeccb';x.lineWidth=1;x.globalAlpha=.5;x.beginPath();
+    for(i=1;i<ANILLOS;i++)for(j=0;j<RADIOS;j++){
+      var s=n[i+1],o=i%2?(j+1)%RADIOS:(j+RADIOS-1)%RADIOS,q=n[i][j];
+      x.moveTo(q[0],q[1]);x.lineTo(s[j][0],s[j][1]);
+      x.moveTo(q[0],q[1]);x.lineTo(s[o][0],s[o][1]);
+    }
+    x.stroke();
+    x.globalAlpha=1;x.lineWidth=2;x.beginPath();
+    for(j=0;j<=RADIOS;j++){var b=n[ANILLOS][j%RADIOS];j?x.lineTo(b[0],b[1]):x.moveTo(b[0],b[1]);}
+    x.stroke();
+    x.fillStyle='#f3c12f';
+    for(j=0;j<RADIOS;j++){x.beginPath();x.arc(n[ANILLOS][j][0],n[ANILLOS][j][1],W<760?3:4.5,0,7);x.fill();}
+    if(p<1)pedir();
+  }
+  c.addEventListener('pointermove',function(e){if(e.pointerType==='touch'||quieto)return;var b=c.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top;pedir();});
+  c.addEventListener('pointerleave',function(){mx=my=-9999;pedir();});
+  c.addEventListener('click',function(e){var b=c.getBoundingClientRect();cx=e.clientX-b.left;cy=e.clientY-b.top;ultimo=1;t0=0;pedir();});
+  addEventListener('resize',medir);medir();
+})();
+</script>
+</body>
+</html>
