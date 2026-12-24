@@ -14,6 +14,7 @@
   --niebla:#e3ece4;   /* fondo */
   --hilo:#dfeccb;     /* hilo de la red */
   --plomo:#f3c12f;    /* pesos de la red */
+  --liquen:#bfcfb6;   /* portada */
   --linea:#a9bfb0;
   --titulo:"Archivo Variable",Archivo,"Helvetica Neue",Arial,sans-serif;
   --texto:"Faustina Variable",Faustina,Georgia,serif;
@@ -28,12 +29,13 @@ h1,h2,h3,p,ul{margin:0}
 ul{padding:0;list-style:none}
 
 /* Portada */
-.portada{position:relative;min-height:100vh;min-height:100svh;background:var(--rio);color:var(--hilo);
+.portada{position:relative;min-height:100vh;min-height:100svh;background:var(--liquen);color:var(--hondo);
   display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:1.5rem clamp(1.25rem,4vw,4rem) clamp(1.75rem,4vw,3.5rem)}
 #red{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
 nav{position:relative;display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;font:500 1rem/1.4 var(--titulo)}
 nav a{text-decoration:none;padding:.4rem 0;border-bottom:2px solid transparent}
-nav a:hover{border-color:var(--plomo)}
+nav a:hover{border-color:var(--hondo)}
+.portada :focus-visible{outline-color:var(--hondo)}
 .nombre{position:relative;pointer-events:none}
 h1{font:700 clamp(3.4rem,14.5vw,14rem)/.84 var(--titulo);font-stretch:118%;letter-spacing:-.045em;margin-left:-.04em}
 .nombre p{max-width:31rem;margin-top:1.5rem;font-size:clamp(1.2rem,1.7vw,1.45rem);line-height:1.4}
@@ -332,7 +334,7 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
         n[i][j]=[X,Y];
       }
     }
-    x.strokeStyle='#dfeccb';x.lineWidth=1;x.globalAlpha=.5;x.beginPath();
+    x.strokeStyle='#1f5a50';x.lineWidth=1;x.globalAlpha=.5;x.beginPath();
     for(i=1;i<ANILLOS;i++)for(j=0;j<RADIOS;j++){
       var s=n[i+1],o=i%2?(j+1)%RADIOS:(j+RADIOS-1)%RADIOS,q=n[i][j];
       x.moveTo(q[0],q[1]);x.lineTo(s[j][0],s[j][1]);
@@ -342,7 +344,7 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
     x.globalAlpha=1;x.lineWidth=2;x.beginPath();
     for(j=0;j<=RADIOS;j++){var b=n[ANILLOS][j%RADIOS];j?x.lineTo(b[0],b[1]):x.moveTo(b[0],b[1]);}
     x.stroke();
-    x.fillStyle='#f3c12f';
+    x.fillStyle='#d98e12';
     for(j=0;j<RADIOS;j++){x.beginPath();x.arc(n[ANILLOS][j][0],n[ANILLOS][j][1],W<760?3:4.5,0,7);x.fill();}
     if(p<1)pedir();
   }
