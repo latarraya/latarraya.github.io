@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atarraya | Daniel Guerra Roncancio</title>
 <meta name="description" content="Portafolio de Daniel Guerra Roncancio: periodismo, audiovisual, escritura y arte desde Bogotá, Colombia.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo/wdth.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/faustina/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/titan-one/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/league-spartan/index.css">
 <style>
 :root{
   --rio:#0e4d4b;      /* agua */
@@ -16,13 +16,13 @@
   --plomo:#f3c12f;    /* pesos de la red */
   --liquen:#bfcfb6;   /* portada */
   --linea:#a9bfb0;
-  --titulo:"Archivo Variable",Archivo,"Helvetica Neue",Arial,sans-serif;
-  --texto:"Faustina Variable",Faustina,Georgia,serif;
+  --titulo:"Titan One","Arial Black",Arial,sans-serif;
+  --texto:"League Spartan Variable","League Spartan","Century Gothic",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--niebla);color:var(--hondo);font:400 1.1875rem/1.55 var(--texto)}
+body{margin:0;background:var(--niebla);color:var(--hondo);font:400 1.25rem/1.42 var(--texto)}
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
 :focus-visible{outline:3px solid var(--plomo);outline-offset:4px}
 h1,h2,h3,p,ul{margin:0}
@@ -32,29 +32,29 @@ ul{padding:0;list-style:none}
 .portada{position:relative;min-height:100vh;min-height:100svh;background:var(--liquen);color:var(--hondo);
   display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:1.5rem clamp(1.25rem,4vw,4rem) clamp(1.75rem,4vw,3.5rem)}
 #red{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
-nav{position:relative;display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;font:500 1rem/1.4 var(--titulo)}
+nav{position:relative;display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;font:500 1.125rem/1.3 var(--texto)}
 nav a{text-decoration:none;padding:.4rem 0;border-bottom:2px solid transparent}
 nav a:hover{border-color:var(--hondo)}
 .portada :focus-visible{outline-color:var(--hondo)}
 .nombre{position:relative;pointer-events:none}
-h1{font:700 clamp(3.4rem,14.5vw,14rem)/.84 var(--titulo);font-stretch:118%;letter-spacing:-.045em;margin-left:-.04em}
+h1{font:400 clamp(3.4rem,14.5vw,14rem)/.95 var(--titulo);letter-spacing:-.01em;margin-left:-.02em}
 .nombre p{max-width:31rem;margin-top:1.5rem;font-size:clamp(1.2rem,1.7vw,1.45rem);line-height:1.4}
 
 /* Presentación */
 .intro{padding:clamp(4rem,9vw,8rem) clamp(1.25rem,4vw,4rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:2rem clamp(2rem,5vw,5rem)}
-.intro .grande{font:500 clamp(1.5rem,2.7vw,2.35rem)/1.25 var(--titulo);letter-spacing:-.015em;max-width:24em;text-wrap:pretty}
+.intro .grande{font:500 clamp(1.6rem,2.8vw,2.45rem)/1.2 var(--texto);letter-spacing:-.015em;max-width:24em;text-wrap:pretty}
 .intro .def{max-width:19em}
 
 /* Áreas */
 .area{padding:clamp(2.5rem,5vw,4.5rem) clamp(1.25rem,4vw,4rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.75rem clamp(2rem,5vw,5rem);border-top:1px solid var(--linea)}
-h2{font:650 clamp(1.9rem,3.2vw,2.9rem)/1.02 var(--titulo);font-stretch:112%;letter-spacing:-.03em}
+h2{font:400 clamp(1.9rem,3.1vw,2.8rem)/1.08 var(--titulo)}
 .area header{align-self:start;position:sticky;top:2rem}
 .obra{border-bottom:1px solid var(--linea)}
 .obra:first-child a,.obra:first-child .fila{padding-top:.2rem}
 .obra:last-child{border-bottom:0}
 .obra a,.fila{display:grid;grid-template-columns:minmax(0,1fr) 10.5rem;gap:.35rem 2rem;padding:1.35rem 0;text-decoration:none}
 .fila{grid-template-rows:auto 1fr}
-.obra h3{font:560 clamp(1.2rem,1.75vw,1.5rem)/1.22 var(--titulo);letter-spacing:-.012em;text-wrap:pretty}
+.obra h3{font:400 clamp(1.1rem,1.5vw,1.3rem)/1.32 var(--titulo);text-wrap:pretty}
 .obra a:hover h3{text-decoration:underline;text-decoration-color:var(--plomo);text-decoration-thickness:4px;text-underline-offset:.16em}
 .obra .medio{grid-column:2;grid-row:1/span 2;font-size:1.05rem;line-height:1.35}
 .obra .medio span{display:block}
@@ -69,7 +69,7 @@ h2{font:650 clamp(1.9rem,3.2vw,2.9rem)/1.02 var(--titulo);font-stretch:112%;lett
 .video p{font-size:1.05rem;line-height:1.4}
 .video iframe{background:var(--rio);display:block;width:100%;aspect-ratio:16/9;border:0}
 .video:first-child:nth-last-child(odd){grid-column:1/-1}
-.video h3{font:560 1.2rem/1.25 var(--titulo);margin:.7rem 0 .2rem}
+.video h3{font:400 1.15rem/1.3 var(--titulo);margin:.7rem 0 .2rem}
 .video a{text-decoration:none}
 .video a:hover{text-decoration:underline;text-decoration-color:var(--plomo);text-decoration-thickness:4px}
 
