@@ -103,12 +103,16 @@ h2{font:400 clamp(1.9rem,3.1vw,2.8rem)/1.08 var(--titulo)}
 img{display:block;max-width:100%;height:auto}
 figure{margin:0}
 figcaption{font-size:1.05rem;line-height:1.3;margin-top:.6rem}
-.lado figure{margin-top:1.75rem;max-width:19em}
 .cuerpo.con-foto{margin-left:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.75rem clamp(2rem,5vw,5rem);align-items:start}
 .historia.con-imagen{position:relative;overflow:hidden;justify-content:flex-end;gap:.75rem;color:#f3f7f3;min-height:20rem}
 .historia.con-imagen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%}
 .historia.con-imagen::after{content:"";position:absolute;inset:0;background:linear-gradient(75deg,#08312ff2 18%,#08312f00 72%)}
 .historia.con-imagen h3,.historia.con-imagen p{position:relative;z-index:1;max-width:66%}
+.historia.arriba{justify-content:space-between}
+.historia.arriba img{object-position:50% 0}
+.historia.arriba::after{background:linear-gradient(to bottom,#08312fd9,#08312f00 52%,#08312f00 62%,#08312fe0)}
+.historia.arriba h3,.historia.arriba p{max-width:none}
+.historia.con-imagen p{font-size:1.1rem;line-height:1.3}
 .franja img{width:100%;height:clamp(16rem,46vw,40rem);object-fit:cover}
 
 /* Contacto */
@@ -122,6 +126,8 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
   .intro{grid-template-columns:minmax(0,1fr)}
   .cuerpo{margin-left:0}
   .cuerpo.con-foto{grid-template-columns:minmax(0,1fr)}
+  .historia.con-imagen{min-height:27rem}
+  .historia.con-imagen:not(.arriba){background:var(--rio)}
   .obra a,.fila{grid-template-columns:minmax(0,1fr)}
   h1{font-size:16vw}
   .obra .medio{grid-column:1;grid-row:auto}
@@ -153,10 +159,7 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
 
 <main>
   <section class="intro" aria-label="Presentación">
-    <div class="lado">
-      <p class="def">Una atarraya es una red de pesca redonda que se lanza a mano y se abre sobre el agua.</p>
-      <figure><img src="fotos/daniel.webp" alt="Daniel Guerra Roncancio con una cámara en una huerta de montaña" width="900" height="1348" loading="lazy"></figure>
-    </div>
+    <p class="def">Una atarraya es una red de pesca redonda que se lanza a mano y se abre sobre el agua.</p>
     <p class="grande">Escritor, periodista, investigador y productor audiovisual de Bogotá. Divulga conocimiento sobre temas ambientales y sociales de Colombia. Cofundó Círculo Espeletia, hoy Liquen Visual, casa audiovisual dedicada al documental ambiental y social.</p>
   </section>
 
@@ -168,9 +171,10 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
         <h3><a href="https://vimeo.com/713076601">Palaima, tierra y mar</a></h3>
         <p>Adelanto del documental. Producción de campo.</p>
       </div>
-      <a class="historia" href="https://es.mongabay.com/2026/06/acroporas-primera-linea-corales-desapareciendo-caribe-colombiano/">
+      <a class="historia con-imagen arriba" href="https://es.mongabay.com/2026/06/acroporas-primera-linea-corales-desapareciendo-caribe-colombiano/">
+        <img src="fotos/acropora.webp" alt="Coral Acropora palmata en aguas poco profundas, con erizos y peces" width="1300" height="1209" loading="lazy">
         <h3>Acroporas: la primera línea de corales que está desapareciendo en el Caribe colombiano</h3>
-        <p>Mongabay Latam, 2026</p>
+        <p>Mongabay Latam, 2026<br>Foto: Alexandra Pineda</p>
       </a>
       <a class="historia con-imagen" href="https://es.mongabay.com/2026/02/colombia-secretos-swaka-centro-pensamiento-arhuaco-sierra-nevada-santa-marta/">
         <img src="fotos/swaka.webp" alt="Hombre arhuaco cargando leña entre piedras y árboles" width="1500" height="693" loading="lazy">
