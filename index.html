@@ -11,7 +11,7 @@
 :root{
   --rio:#0e4d4b;      /* agua */
   --hondo:#08312f;    /* agua profunda, texto */
-  --niebla:#e3ece4;   /* fondo */
+  --niebla:#f3f7f3;   /* fondo */
   --hilo:#dfeccb;     /* hilo de la red */
   --plomo:#f3c12f;    /* pesos de la red */
   --liquen:#bfcfb6;   /* portada */
@@ -38,7 +38,7 @@ nav a:hover{border-color:var(--hondo)}
 .portada :focus-visible{outline-color:var(--hondo)}
 .nombre{position:relative;pointer-events:none}
 h1{font:400 clamp(3.4rem,14.5vw,14rem)/.95 var(--titulo);letter-spacing:-.01em;margin-left:-.02em}
-.nombre p{max-width:31rem;margin-top:1.5rem;font-size:clamp(1.2rem,1.7vw,1.45rem);line-height:1.4}
+.nombre p{max-width:31rem;margin-top:1.5rem;font-size:calc(clamp(1.2rem,1.7vw,1.45rem) + 3pt);line-height:1.3}
 
 /* Presentación */
 .intro{padding:clamp(4rem,9vw,8rem) clamp(1.25rem,4vw,4rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:2rem clamp(2rem,5vw,5rem)}
@@ -78,6 +78,14 @@ h2{font:400 clamp(1.9rem,3.1vw,2.8rem)/1.08 var(--titulo)}
 .video h3{font:700 1.3rem/1.2 var(--texto);margin:.7rem 0 .2rem}
 .video a{text-decoration:none}
 .video a:hover{text-decoration:underline;text-decoration-color:var(--plomo);text-decoration-thickness:4px}
+
+/* Historias destacadas */
+.destacadas{border-top:1px solid var(--linea);padding:clamp(3rem,6vw,5.5rem) clamp(1.25rem,4vw,4rem)}
+.destacadas h2{margin-bottom:clamp(1.5rem,3vw,2.5rem)}
+.destacadas .videos{gap:clamp(1.25rem,2.5vw,2.25rem);margin:0}
+.historia{display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;background:var(--liquen);padding:clamp(1.25rem,2.4vw,2.25rem);text-decoration:none}
+.historia h3{font:400 clamp(1.35rem,2.3vw,2.1rem)/1.16 var(--titulo);text-wrap:balance}
+.historia:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.14em}
 
 /* Contacto */
 footer{background:var(--rio);color:var(--hilo);padding:clamp(4rem,8vw,7rem) clamp(1.25rem,4vw,4rem) 2.5rem}
@@ -307,6 +315,30 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
     </ul>
     </div>
   </details>
+
+  <section class="destacadas" id="destacadas">
+    <h2>Historias destacadas</h2>
+    <div class="videos">
+      <div class="video">
+        <iframe src="https://player.vimeo.com/video/713076601?dnt=1" title="Palaima, tierra y mar" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        <h3><a href="https://vimeo.com/713076601">Palaima, tierra y mar</a></h3>
+        <p>Adelanto del documental. Producción de campo.</p>
+      </div>
+      <a class="historia" href="https://es.mongabay.com/2026/06/acroporas-primera-linea-corales-desapareciendo-caribe-colombiano/">
+        <h3>Acroporas: la primera línea de corales que está desapareciendo en el Caribe colombiano</h3>
+        <p>Mongabay Latam, 2026</p>
+      </a>
+      <a class="historia" href="https://es.mongabay.com/2026/02/colombia-secretos-swaka-centro-pensamiento-arhuaco-sierra-nevada-santa-marta/">
+        <h3>Los secretos de Swaka, un centro de pensamiento arhuaco en la Sierra Nevada de Santa Marta</h3>
+        <p>Mongabay Latam, 2026</p>
+      </a>
+      <div class="video">
+        <iframe src="https://player.vimeo.com/video/672424139?dnt=1" title="Historias de paz" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        <h3><a href="https://vimeo.com/672424139">Historias de paz</a></h3>
+        <p>Tráiler. Gestión del proyecto y producción de campo.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer id="contacto">
@@ -327,12 +359,12 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
 (function(){
   var c=document.getElementById('red'),x=c.getContext('2d');
   var quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W,H,R,cx,cy,t0=0,mx=-9999,my=-9999,ultimo=0,pide=false,ANILLOS=17,RADIOS=44;
+  var W,H,R,cx,cy,t0=0,mx=-9999,my=-9999,ultimo=0,pide=false,TUBO=20,VUELTA=48,INCL=.68,GC=Math.cos(-.3),GS=Math.sin(-.3);
   function medir(){
     var d=Math.min(devicePixelRatio||1,2),b=c.getBoundingClientRect(),primera=!W;
     W=b.width;H=b.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
-    R=W<760?W*.62:Math.min(W*.36,H*.62);
-    if(primera||!ultimo){cx=W<760?W*.62:W*.68;cy=W<760?H*.47:H*.42;}
+    R=W<760?W*.62:Math.min(W*.34,H*.56);
+    if(primera||!ultimo){cx=W<760?W*.62:W*.69;cy=W<760?H*.47:H*.46;}
     pedir();
   }
   function pedir(){if(!pide){pide=true;requestAnimationFrame(dibujar);}}
@@ -341,31 +373,40 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
     if(!t0)t0=t;
     var p=quieto?1:Math.min((t-t0)/1500,1),e=1-Math.pow(1-p,4);
     x.clearRect(0,0,W,H);
-    var n=[],i,j;
-    for(i=0;i<=ANILLOS;i++){
+    // La red es un toroide visto en tres dimensiones: A es el radio del anillo y B el del tubo.
+    var n=[],i,j,A=R*e*.67,B=R*e*.35,cs=Math.cos(INCL),sn=Math.sin(INCL);
+    for(i=0;i<TUBO;i++){
       n[i]=[];
-      for(j=0;j<RADIOS;j++){
-        var a=(j+(i%2)/2)/RADIOS*Math.PI*2+(1-e)*1.1,f=i/ANILLOS;
-        var onda=1+.045*Math.sin(a*3+1)+.03*Math.sin(a*7+f*2);
-        var r=R*e*Math.pow(f,.86)*onda;
-        var X=cx+Math.cos(a)*r,Y=cy+Math.sin(a)*r*.9;
+      var v=i/TUBO*Math.PI*2,cv=Math.cos(v),sv=Math.sin(v);
+      for(j=0;j<VUELTA;j++){
+        var u=(j+(i%2)/2)/VUELTA*Math.PI*2+(1-e)*1.1,cu=Math.cos(u),su=Math.sin(u);
+        var q=(A+B*cv)*(1+.02*Math.sin(u*3+1));
+        var px=q*cu,py=q*su*cs-B*sv*sn;
+        var X=cx+px*GC-py*GS,Y=cy+px*GS+py*GC;
         var dx=X-mx,dy=Y-my,d=Math.sqrt(dx*dx+dy*dy);
         if(d<150&&d>0){var k=(1-d/150);k=k*k*34;X-=dx/d*Math.min(k,d);Y-=dy/d*Math.min(k,d);}
-        n[i][j]=[X,Y];
+        n[i][j]=[X,Y,cv*su*sn+sv*cs>0];
       }
     }
-    x.strokeStyle='#1f5a50';x.lineWidth=1;x.globalAlpha=.5;x.beginPath();
-    for(i=1;i<ANILLOS;i++)for(j=0;j<RADIOS;j++){
-      var s=n[i+1],o=i%2?(j+1)%RADIOS:(j+RADIOS-1)%RADIOS,q=n[i][j];
-      x.moveTo(q[0],q[1]);x.lineTo(s[j][0],s[j][1]);
-      x.moveTo(q[0],q[1]);x.lineTo(s[o][0],s[o][1]);
-    }
+    // Primero el lado de atrás, más tenue; luego el de adelante.
+    x.strokeStyle='#1f5a50';x.lineWidth=.9;
+    [false,true].forEach(function(frente){
+      x.globalAlpha=frente?.55:.17;x.beginPath();
+      for(i=0;i<TUBO;i++)for(j=0;j<VUELTA;j++){
+        var q=n[i][j];if(q[2]!==frente)continue;
+        var s=n[(i+1)%TUBO],o=i%2?(j+1)%VUELTA:(j+VUELTA-1)%VUELTA;
+        x.moveTo(q[0],q[1]);x.lineTo(s[j][0],s[j][1]);
+        x.moveTo(q[0],q[1]);x.lineTo(s[o][0],s[o][1]);
+      }
+      x.stroke();
+    });
+    // El borde y los plomos
+    var m=n[0];
+    x.globalAlpha=1;x.strokeStyle='#8fae98';x.lineWidth=1;x.beginPath();
+    for(j=0;j<=VUELTA;j++){var b=m[j%VUELTA];j?x.lineTo(b[0],b[1]):x.moveTo(b[0],b[1]);}
     x.stroke();
-    x.globalAlpha=1;x.lineWidth=2;x.beginPath();
-    for(j=0;j<=RADIOS;j++){var b=n[ANILLOS][j%RADIOS];j?x.lineTo(b[0],b[1]):x.moveTo(b[0],b[1]);}
-    x.stroke();
-    x.fillStyle='#d98e12';
-    for(j=0;j<RADIOS;j++){x.beginPath();x.arc(n[ANILLOS][j][0],n[ANILLOS][j][1],W<760?3:4.5,0,7);x.fill();}
+    x.fillStyle='#f6e3cd';
+    for(j=0;j<VUELTA;j++){x.beginPath();x.arc(m[j][0],m[j][1],W<760?3.2:4.8,0,7);x.fill();}
     if(p<1)pedir();
   }
   c.addEventListener('pointermove',function(e){if(e.pointerType==='touch'||quieto)return;var b=c.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top;pedir();});
