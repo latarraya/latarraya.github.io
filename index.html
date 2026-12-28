@@ -99,6 +99,18 @@ h2{font:400 clamp(1.9rem,3.1vw,2.8rem)/1.08 var(--titulo)}
 .historia h3{font:400 clamp(1.35rem,2.3vw,2.1rem)/1.16 var(--titulo);text-wrap:balance}
 .historia:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.14em}
 
+/* Fotos */
+img{display:block;max-width:100%;height:auto}
+figure{margin:0}
+figcaption{font-size:1.05rem;line-height:1.3;margin-top:.6rem}
+.lado figure{margin-top:1.75rem;max-width:19em}
+.cuerpo.con-foto{margin-left:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.75rem clamp(2rem,5vw,5rem);align-items:start}
+.historia.con-imagen{position:relative;overflow:hidden;justify-content:flex-end;gap:.75rem;color:#f3f7f3;min-height:20rem}
+.historia.con-imagen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%}
+.historia.con-imagen::after{content:"";position:absolute;inset:0;background:linear-gradient(75deg,#08312ff2 18%,#08312f00 72%)}
+.historia.con-imagen h3,.historia.con-imagen p{position:relative;z-index:1;max-width:66%}
+.franja img{width:100%;height:clamp(16rem,46vw,40rem);object-fit:cover}
+
 /* Contacto */
 footer{background:var(--rio);color:var(--hilo);padding:clamp(4rem,8vw,7rem) clamp(1.25rem,4vw,4rem) 2.5rem}
 footer h2{max-width:15em;margin-bottom:2rem;font-size:clamp(2rem,4.6vw,4rem)}
@@ -109,6 +121,7 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
 @media(max-width:760px){
   .intro{grid-template-columns:minmax(0,1fr)}
   .cuerpo{margin-left:0}
+  .cuerpo.con-foto{grid-template-columns:minmax(0,1fr)}
   .obra a,.fila{grid-template-columns:minmax(0,1fr)}
   h1{font-size:16vw}
   .obra .medio{grid-column:1;grid-row:auto}
@@ -140,7 +153,10 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
 
 <main>
   <section class="intro" aria-label="Presentación">
-    <p class="def">Una atarraya es una red de pesca redonda que se lanza a mano y se abre sobre el agua.</p>
+    <div class="lado">
+      <p class="def">Una atarraya es una red de pesca redonda que se lanza a mano y se abre sobre el agua.</p>
+      <figure><img src="fotos/daniel.webp" alt="Daniel Guerra Roncancio con una cámara en una huerta de montaña" width="900" height="1348" loading="lazy"></figure>
+    </div>
     <p class="grande">Escritor, periodista, investigador y productor audiovisual de Bogotá. Divulga conocimiento sobre temas ambientales y sociales de Colombia. Cofundó Círculo Espeletia, hoy Liquen Visual, casa audiovisual dedicada al documental ambiental y social.</p>
   </section>
 
@@ -156,7 +172,8 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
         <h3>Acroporas: la primera línea de corales que está desapareciendo en el Caribe colombiano</h3>
         <p>Mongabay Latam, 2026</p>
       </a>
-      <a class="historia" href="https://es.mongabay.com/2026/02/colombia-secretos-swaka-centro-pensamiento-arhuaco-sierra-nevada-santa-marta/">
+      <a class="historia con-imagen" href="https://es.mongabay.com/2026/02/colombia-secretos-swaka-centro-pensamiento-arhuaco-sierra-nevada-santa-marta/">
+        <img src="fotos/swaka.webp" alt="Hombre arhuaco cargando leña entre piedras y árboles" width="1500" height="693" loading="lazy">
         <h3>Los secretos de Swaka, un centro de pensamiento arhuaco en la Sierra Nevada de Santa Marta</h3>
         <p>Mongabay Latam, 2026</p>
       </a>
@@ -170,7 +187,8 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
 
   <details class="area" id="periodismo">
     <summary><h2>Periodismo</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5l8 8 8-8"/></svg></summary>
-    <div class="cuerpo">
+    <div class="cuerpo con-foto">
+      <figure><img src="fotos/campesinos.webp" alt="Campesinos en una motomesa sobre rieles, entre cultivos" width="1100" height="644" loading="lazy"><figcaption>Foto: Álvaro Avendaño</figcaption></figure>
     <ul>
       <!-- Para agregar un trabajo, copia un bloque <li class="obra"> completo -->
       <li class="obra"><a href="https://es.mongabay.com/2026/06/acroporas-primera-linea-corales-desapareciendo-caribe-colombiano/">
@@ -248,7 +266,8 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
 
   <details class="area" id="escritura">
     <summary><h2>Escritura</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5l8 8 8-8"/></svg></summary>
-    <div class="cuerpo">
+    <div class="cuerpo con-foto">
+      <figure><img src="fotos/arbol.webp" alt="Árbol de yarumo contra un cielo nublado" width="900" height="1353" loading="lazy"></figure>
     <ul>
       <li class="obra"><a href="https://flordeave.com.ar/daniel-guerra-roncacio/">
         <h3>Un güero se cuela por el techo metálico</h3>
@@ -285,7 +304,8 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
   </details>
   <details class="area" id="trayectoria">
     <summary><h2>Trayectoria</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5l8 8 8-8"/></svg></summary>
-    <div class="cuerpo">
+    <div class="cuerpo con-foto">
+      <figure><img src="fotos/ganaderia.webp" alt="Dos personas a caballo arrean ganado por un camino arbolado" width="1100" height="619" loading="lazy"><figcaption>Las actividades ganaderas se han empezado a juntar con los procesos agroforestales.</figcaption></figure>
     <ul>
       <li class="obra"><div class="fila">
         <h3>Productor creativo y cofundador</h3>
@@ -313,7 +333,8 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
 
   <details class="area" id="reconocimientos">
     <summary><h2>Reconocimientos</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5l8 8 8-8"/></svg></summary>
-    <div class="cuerpo">
+    <div class="cuerpo con-foto">
+      <figure><img src="fotos/panoramica.webp" alt="Montañas cubiertas de bosque con un valle al fondo" width="1100" height="508" loading="lazy"><figcaption>Panorámica desde el proyecto ecoturístico Ciudad Perdida.</figcaption></figure>
     <ul>
       <li class="obra"><div class="fila">
         <h3>Mención, V Premio de Periodismo Científico del Mercosur</h3>
@@ -330,7 +351,8 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
 
   <details class="area" id="formacion">
     <summary><h2>Formación e idiomas</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5l8 8 8-8"/></svg></summary>
-    <div class="cuerpo">
+    <div class="cuerpo con-foto">
+      <figure><img src="fotos/sintropia.webp" alt="Cultivo diverso de plátano, papaya y pastos altos" width="1100" height="619" loading="lazy"><figcaption>Los procesos sintrópicos aceleran la recuperación de suelos degradados.</figcaption></figure>
     <ul>
       <li class="obra"><div class="fila">
         <h3>Voluntariado en la Reserva Natural Palmarí</h3>
@@ -348,6 +370,7 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
     </ul>
     </div>
   </details>
+  <div class="franja"><img src="fotos/rio.webp" alt="Vista aérea de un río entre cultivos" width="2200" height="1042" loading="lazy"></div>
 </main>
 
 <footer id="contacto">
