@@ -356,12 +356,12 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
 
 <script>
 // La red: se abre al cargar, se vuelve a lanzar donde toques el agua
-// y se arrastra tomando cualquiera de sus plomos (los círculos).
+// y se expande al jalar cualquiera de sus plomos (los círculos).
 (function(){
   var c=document.getElementById('red'),x=c.getContext('2d');
   var quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var W,H,R,cx,cy,t0=0,mx=-9999,my=-9999,ultimo=0,pide=false,TUBO=20,VUELTA=48,INCL=.5,GC=Math.cos(-.3),GS=Math.sin(-.3);
-  var plomos=[],toma=-1,sobre=-1,tx=0,ty=0,ex=0,ey=0,vx=0,vy=0,ta=0,movio=false;
+  var plomos=[],toma=-1,sobre=-1,tx=0,ty=0,ex=0,ey=0,vx=0,vy=0,ta=0,movio=false,esc=1,ve=0;
   function medir(){
     var d=Math.min(devicePixelRatio||1,2),b=c.getBoundingClientRect(),primera=!W;
     W=b.width;H=b.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
@@ -387,21 +387,23 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
     if(!t0)t0=t;
     var p=quieto?1:Math.min((t-t0)/1500,1),e=1-Math.pow(1-p,4);
     x.clearRect(0,0,W,H);
-    // Arrastre: el plomo sigue al dedo, la red se estira (ex, ey) y el cuerpo va detrás.
+    // Arrastre: el centro no se mueve; la red entera se expande (esc) y cede un poco más hacia el dedo (ex, ey).
     var dt=Math.min((t-(ta||t))/1000,.032);ta=t;
     if(toma>=0){
-      var g=base(0,toma,R*.59,R*.43,0);
-      ex=tx-g[0];ey=ty-g[1];
-      var s0=quieto?1:1-Math.exp(-dt*5);
-      cx=Math.max(0,Math.min(W,cx+ex*s0));cy=Math.max(0,Math.min(H,cy+ey*s0));
-      g=base(0,toma,R*.59,R*.43,0);ex=tx-g[0];ey=ty-g[1];ag=toma;
-    }else if(ex||ey){
-      if(quieto)ex=ey=vx=vy=0;
+      ag=toma;
+      var g=base(0,toma,R*.59,R*.43,0),gx=g[0]-cx,gy=g[1]-cy;
+      var meta=Math.max(.45,Math.min(2.6,((tx-cx)*gx+(ty-cy)*gy)/(gx*gx+gy*gy)));
+      esc+=(meta-esc)*(quieto?1:1-Math.exp(-dt*12));ve=0;
+      ex=tx-cx-gx*esc;ey=ty-cy-gy*esc;
+    }else if(ex||ey||esc!==1){
+      if(quieto){ex=ey=vx=vy=ve=0;esc=1;}
       vx+=(-130*ex-11*vx)*dt;vy+=(-130*ey-11*vy)*dt;ex+=vx*dt;ey+=vy*dt;
+      ve+=(-60*(esc-1)-9*ve)*dt;esc+=ve*dt;
       if(Math.abs(ex)+Math.abs(ey)+Math.abs(vx)+Math.abs(vy)<.5)ex=ey=vx=vy=0;
+      if(Math.abs(esc-1)+Math.abs(ve)<.002){esc=1;ve=0;}
     }
     // La red es un toroide visto en tres dimensiones: A es el radio del anillo y B el del tubo.
-    var n=[],i,j,A=R*e*.59,B=R*e*.43,giro=(1-e)*1.1,G=base(0,ag,A,B,giro),S=2*Math.pow(R*.42,2);
+    var n=[],i,j,A=R*e*esc*.59,B=R*e*esc*.43,giro=(1-e)*1.1,G=base(0,ag,A,B,giro),S=2*Math.pow(R*.42,2);
     // Cerca de un plomo la red no se aparta, para poder tomarlo.
     var cerca=1e9;
     for(j=0;j<VUELTA;j++){var z=base(0,j,A,B,giro);cerca=Math.min(cerca,Math.hypot(z[0]-mx,z[1]-my));}
@@ -436,13 +438,13 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
     x.fillStyle='#f6e3cd';
     for(j=0;j<VUELTA;j++){x.beginPath();x.arc(m[j][0],m[j][1],(W<760?3.6:4.8)*(j===toma||j===sobre?1.9:1),0,7);x.fill();}
     plomos=m;
-    if(p<1||toma>=0||ex||ey)pedir();else ta=0;
+    if(p<1||toma>=0||ex||ey||esc!==1)pedir();else ta=0;
   }
   c.addEventListener('pointerdown',function(e){
     movio=false;if(e.button)return;
     var q=punto(e),k=buscar(q[0],q[1],e.pointerType==='touch'?30:18);
     if(k<0)return;
-    toma=k;tx=q[0];ty=q[1];vx=vy=0;ultimo=1;movio=true;
+    toma=k;tx=q[0];ty=q[1];vx=vy=ve=0;movio=true;
     try{c.setPointerCapture(e.pointerId);}catch(_){}
     c.style.cursor='grabbing';pedir();
   });
@@ -461,7 +463,7 @@ footer small{display:block;margin-top:4rem;font-size:1rem}
   c.addEventListener('pointerleave',function(){if(toma<0){sobre=-1;mx=my=-9999;pedir();}});
   c.addEventListener('click',function(e){
     if(movio){movio=false;return;}
-    var q=punto(e);cx=q[0];cy=q[1];ex=ey=vx=vy=0;ultimo=1;t0=0;pedir();
+    var q=punto(e);cx=q[0];cy=q[1];ex=ey=vx=vy=ve=0;esc=1;ultimo=1;t0=0;pedir();
   });
   addEventListener('resize',medir);medir();
 })();
